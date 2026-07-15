@@ -75,7 +75,7 @@ hover:bg-[#1212FF]
 
 <Sparkles size={20}/>
 
-Discuter avec J.A.R.V.I.S.
+Discuter avec J.A.C.Q.U.E
 
 <ArrowRight size={18}/>
 

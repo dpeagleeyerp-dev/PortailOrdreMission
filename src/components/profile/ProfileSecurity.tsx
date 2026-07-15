@@ -1,6 +1,7 @@
 "use client";
 
 import { Lock } from "lucide-react";
+import ChangePasswordDialog from "./ChangePasswordDialog";
 
 export default function ProfileSecurity() {
 
@@ -64,22 +65,7 @@ export default function ProfileSecurity() {
 
         </div>
 
-        <button
-          className="
-          rounded-xl
-          bg-[#000091]
-          px-5
-          py-2
-          font-medium
-          text-white
-          transition
-          hover:opacity-90
-          "
-        >
-
-          Modifier
-
-        </button>
+        <ChangePasswordDialog />
 
       </div>
 

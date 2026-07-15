@@ -7,8 +7,8 @@ import Weather from "./Weather";
 import CurrentDate from "./CurrentDate";
 import CurrentTime from "./CurrentTime";
 import ToolbarActions from "./ToolbarActions";
-import UserMenu from "./UserMenu";
 import LogoutButton from "./LogoutButton";
+import UserPopover from "./UserPopover"
 
 
 import CommandPalette from "@/components/hub/command";
@@ -57,7 +57,7 @@ export default function Toolbar() {
 
           <ToolbarActions />
 
-          <UserMenu />
+          <UserPopover />
 
           <LogoutButton />
 

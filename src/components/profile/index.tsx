@@ -13,6 +13,7 @@ import ProfileInformations from "./ProfileInformations";
 import ProfileProfessional from "./ProfileProfessional";
 import ProfileTravel from "./ProfileTravel";
 import ProfileSecurity from "./ProfileSecurity";
+import { useSession } from "next-auth/react";
 
 export default function ProfilePage() {
   const { user } = useCurrentUser();
@@ -21,9 +22,13 @@ export default function ProfilePage() {
     values: user ?? {},
   });
 
+  const { update } = useSession();
+
   async function onSubmit(data: any) {
     try {
       await updateProfile(data);
+
+      await update();
 
       toast.success("Profil mis à jour avec succès.");
     } catch (error) {

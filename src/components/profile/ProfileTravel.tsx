@@ -1,15 +1,9 @@
 "use client";
 
-import { useCurrentUser } from "@/core/user";
+import ProfileInput from "./ProfileInput";
 
 export default function ProfileTravel() {
-
-  const { user } = useCurrentUser();
-
-  if (!user) return null;
-
   return (
-
     <section
       className="
       rounded-[36px]
@@ -20,7 +14,6 @@ export default function ProfileTravel() {
       shadow-sm
       "
     >
-
       <h2
         className="
         mb-8
@@ -34,72 +27,17 @@ export default function ProfileTravel() {
 
       <div className="grid gap-6 md:grid-cols-2">
 
-        <Field
+        <ProfileInput
+          name="immatriculation"
           label="Immatriculation"
-          value={user.immatriculation}
         />
 
-        <Field
+        <ProfileInput
+          name="puissanceFiscale"
           label="Puissance fiscale"
-          value={user.puissanceFiscale}
         />
 
       </div>
-
     </section>
-
   );
-
-}
-
-type FieldProps = {
-
-  label: string;
-
-  value?: string | null;
-
-};
-
-function Field({
-
-  label,
-
-  value,
-
-}: FieldProps) {
-
-  return (
-
-    <div>
-
-      <p
-        className="
-        mb-2
-        text-sm
-        font-semibold
-        text-slate-500
-        "
-      >
-
-        {label}
-
-      </p>
-
-      <div
-        className="
-        rounded-xl
-        bg-slate-50
-        px-4
-        py-3
-        "
-      >
-
-        {value || "-"}
-
-      </div>
-
-    </div>
-
-  );
-
 }

@@ -1,12 +1,8 @@
 "use client";
 
-import { useCurrentUser } from "@/core/user";
+import ProfileInput from "./ProfileInput";
 
 export default function ProfileProfessional() {
-  const { user } = useCurrentUser();
-
-  if (!user) return null;
-
   return (
     <section
       className="
@@ -31,70 +27,32 @@ export default function ProfileProfessional() {
 
       <div className="grid gap-6 md:grid-cols-2">
 
-        <Field
+        <ProfileInput
+          name="fonction"
           label="Fonction"
-          value={user.fonction}
         />
 
-        <Field
+        <ProfileInput
+          name="service"
           label="Service"
-          value={user.service}
         />
 
-        <Field
+        <ProfileInput
+          name="grade"
           label="Grade"
-          value={user.grade}
         />
 
-        <Field
+        <ProfileInput
+          name="residenceAdministrative"
           label="Résidence administrative"
-          value={user.residenceAdministrative}
         />
 
-        <Field
+        <ProfileInput
+          name="residenceFamiliale"
           label="Résidence familiale"
-          value={user.residenceFamiliale}
         />
 
       </div>
     </section>
-  );
-}
-
-type FieldProps = {
-  label: string;
-  value?: string | null;
-};
-
-function Field({
-  label,
-  value,
-}: FieldProps) {
-  return (
-    <div>
-
-      <p
-        className="
-        mb-2
-        text-sm
-        font-semibold
-        text-slate-500
-        "
-      >
-        {label}
-      </p>
-
-      <div
-        className="
-        rounded-xl
-        bg-slate-50
-        px-4
-        py-3
-        "
-      >
-        {value || "-"}
-      </div>
-
-    </div>
   );
 }
