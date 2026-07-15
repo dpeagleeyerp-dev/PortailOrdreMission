@@ -1,23 +1,23 @@
-import Hero from "./Hero";
-import ApplicationsWidget from "./ApplicationsWidget";
-import Dashboard from "@/components/dashboard";
+"use client";
 
-
+import MainLayout from "./layout";
+import Toolbar from "./toolbar";
+import Hero from "./hero";
+import Applications from "./applications";
+import Dashboard from "./dashboard";
 
 export default function Hub() {
+  return (
+    <MainLayout>
 
-    return (
+      <Toolbar />
 
-        <div className="space-y-10">
+      <Hero />
 
-            <Hero />
+      <Applications />
 
-            <ApplicationsWidget />
+      <Dashboard />
 
-            <Dashboard />
-
-        </div>
-
-    );
-
+    </MainLayout>
+  );
 }
