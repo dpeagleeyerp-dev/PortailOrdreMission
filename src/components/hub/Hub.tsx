@@ -19,9 +19,9 @@ export default function Hub() {
 
       <Hero />
 
-      <Applications />
-
       <Dashboard />
+
+      <Applications />
     </>
   );
 }

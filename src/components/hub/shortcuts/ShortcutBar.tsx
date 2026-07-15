@@ -56,8 +56,8 @@ export default function ShortcutBar() {
         border
         border-slate-200
         bg-white
-        px-6
-        py-4
+        px-2
+        py-1
         shadow-sm
       "
     >

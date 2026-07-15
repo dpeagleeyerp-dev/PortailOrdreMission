@@ -8,14 +8,14 @@ datasource db {
 }
 
 model User {
-  id                      String           @id @default(cuid())
+  id                      String    @id @default(cuid())
   firstname               String
   lastname                String
-  email                   String           @unique
+  email                   String    @unique
   password                String
-  role                    Role             @default(AGENT)
-  createdAt               DateTime         @default(now())
-  updatedAt               DateTime         @updatedAt
+  role                    Role      @default(AGENT)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
   fonction                String?
   grade                   String?
   residenceAdministrative String?
@@ -27,7 +27,6 @@ model User {
   puissanceFiscale        String?
   accounts                Account[]
   missions                Mission[]
-  history                 MissionHistory[]
   sessions                Session[]
   shortcuts               Shortcut[]
 }
@@ -64,10 +63,6 @@ model Mission {
   statut                 MissionStatus @default(BROUILLON)
   objet                  String
   destination            String
-  convocationDateDepart  DateTime?
-  convocationHeureDepart String?
-  convocationDateRetour  DateTime?
-  convocationHeureRetour String?
   dateDepart             DateTime
   dateRetour             DateTime
   createdAt              DateTime      @default(now())
@@ -93,70 +88,40 @@ model Mission {
   train                  Boolean       @default(false)
   vehiculePersonnel      Boolean       @default(false)
   vehiculeService        Boolean       @default(false)
+  aucunFrais             Boolean       @default(false)
+  priseEnChargeTotale    Boolean       @default(false)
+  convocationDateDepart  DateTime?
+  convocationDateRetour  DateTime?
+  convocationHeureDepart String?
+  convocationHeureRetour String?
   autresFrais            Boolean       @default(false)
-
-  commentaireFrais    String?
-  aucunFrais          Boolean          @default(false)
-  priseEnChargeTotale Boolean          @default(false)
-  history             MissionHistory[] @relation("MissionHistoryRelation")
-  user                User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-model MissionHistory {
-  id String @id @default(cuid())
-
-  missionId String
-  userId    String?
-
-  fromStatus MissionStatus?
-  toStatus   MissionStatus
-
-  action      MissionAction
-  commentaire String?
-
-  createdAt DateTime @default(now())
-
-  mission Mission @relation("MissionHistoryRelation", fields: [missionId], references: [id], onDelete: Cascade)
-  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
-
-  @@index([missionId])
-  @@index([userId])
+  commentaireFrais       String?
+  user                   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Shortcut {
+  id        String       @id @default(cuid())
 
-  id String @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  userId String
+  type      ShortcutType
 
-  type ShortcutType
+  title     String
+  url       String?
+  moduleId  String?
 
-  title String
+  icon      String
+  color     String?
 
-  url String?
+  order     Int          @default(0)
 
-  moduleId String?
+  isPinned  Boolean      @default(true)
 
-  icon String
-
-  color String?
-
-  order Int @default(0)
-
-  isPinned Boolean @default(true)
-
-  createdAt DateTime @default(now())
-
-  updatedAt DateTime @updatedAt
-
-  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
 
   @@index([userId])
-  
-  @@unique([userId, moduleId])
-
-  @@unique([userId, url])
-
 }
 
 enum Role {
@@ -168,6 +133,7 @@ enum Role {
 
 enum MissionStatus {
   BROUILLON
+  ENVOYEE
   VALIDATION_ASSISTANTE
   REFUSEE_ASSISTANTE
   VALIDEE_ASSISTANTE
@@ -177,22 +143,7 @@ enum MissionStatus {
   ARCHIVEE
 }
 
-enum MissionAction {
-  CREATION
-  MODIFICATION
-  ENVOI
-  VALIDATION_ASSISTANTE
-  REFUS_ASSISTANTE
-  VALIDATION_DIRECTEUR
-  REFUS_DIRECTEUR
-  SIGNATURE
-  ARCHIVAGE
-}
-
-enum ShortcutType{
-
-INTERNAL
-
-EXTERNAL
-
+enum ShortcutType {
+  INTERNAL
+  EXTERNAL
 }

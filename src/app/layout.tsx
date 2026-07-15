@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import AuthProvider from "@/components/providers/AuthProvider";
 
 import "./globals.css";
 
@@ -24,9 +25,15 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={inter.className}>
-        <ModuleProvider>
-          {children}
-        </ModuleProvider>
+        <AuthProvider>
+
+  <ModuleProvider>
+
+    {children}
+
+  </ModuleProvider>
+
+</AuthProvider>
       </body>
     </html>
   );

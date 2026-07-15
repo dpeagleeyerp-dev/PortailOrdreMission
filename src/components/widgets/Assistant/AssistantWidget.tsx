@@ -18,7 +18,7 @@ return(
 
 <Widget
 
-title="J.A.R.V.I.S."
+title="J.A.C.Q.U.E."
 
 subtitle="Votre assistant IA"
 
