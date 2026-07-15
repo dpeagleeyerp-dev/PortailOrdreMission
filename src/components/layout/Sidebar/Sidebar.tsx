@@ -34,7 +34,10 @@ export default function Sidebar() {
 
   <SidebarLogo expanded={expanded} />
 
+  
+
   <SidebarNavigation expanded={expanded} />
+  
 
   {/* Phrase de la sidebar */}
   {expanded && (
@@ -56,8 +59,7 @@ export default function Sidebar() {
       >
         Plateforme & Applications<br />
         Créer par JALLAGUIER Anthony<br />
-        Conforme RGPD
-      </p>
+        </p>
     </div>
   )}
 

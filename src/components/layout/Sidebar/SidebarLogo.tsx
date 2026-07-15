@@ -30,8 +30,8 @@ export default function SidebarLogo({
   <Image
     src="/logo-nomad5.svg"
     alt="NOMAD"
-    width={108}
-    height={108}
+    width={148}
+    height={148}
     priority
   />
 
