@@ -81,7 +81,7 @@ export default function HeroLogo() {
                 icon={<Car size={26}/>}
                 title="V.E.S."
                 color="#18753C"
-                className="-left-12 bottom-10"
+                className="-left-1 bottom-10"
             />
 
             {/* Carte JARVIS */}
