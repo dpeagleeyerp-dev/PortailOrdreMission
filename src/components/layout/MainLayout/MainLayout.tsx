@@ -1,5 +1,4 @@
 import Sidebar from "../Sidebar";
-import Header from "../Header";
 
 type Props = {
   children: React.ReactNode;
@@ -10,26 +9,32 @@ export default function MainLayout({
 }: Props) {
   return (
     <div
-className="flex min-h-screen"
-style={{
-background:"#F4F8FD"
-}}
->
-
+      className="flex min-h-screen bg-[#F4F8FD]"
+    >
       <Sidebar />
 
-      <div className="ml-[250px] flex flex-1 flex-col">
+      <main
+        className="
+          flex-1
+          overflow-y-auto
+          px-10
+          py-8
+        "
+      >
+        <div
+          className="
+            mx-auto
+            max-w-[1700px]
+          "
+        >
 
-        <Header />
+        {children}
 
-        <main className="flex-1 overflow-y-auto p-10">
+        </div>
 
-          {children}
-
-        </main>
-
-      </div>
+      </main>
 
     </div>
+
   );
 }

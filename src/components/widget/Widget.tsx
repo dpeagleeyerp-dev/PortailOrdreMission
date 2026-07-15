@@ -6,7 +6,7 @@ import WidgetBody from "./WidgetBody";
 type Props = {
   title: string;
   subtitle?: string;
-  accent?: string;
+  color?: string;
   children: React.ReactNode;
   className?: string;
 };
@@ -14,52 +14,45 @@ type Props = {
 export default function Widget({
   title,
   subtitle,
-  accent = "#000091",
+  color,
   children,
   className = "",
 }: Props) {
   return (
     <section
       className={`
-      relative
-      overflow-hidden
-      rounded-[30px]
-      border
-      border-slate-200
-      bg-white
-      shadow-sm
-      transition-all
-      duration-300
-      hover:shadow-xl
-      ${className}
+        relative
+        overflow-hidden
+        rounded-[30px]
+        border
+        border-slate-200
+        bg-white
+        shadow-sm
+        transition-all
+        duration-300
+        hover:-translate-y-1
+        hover:shadow-lg
+        ${className}
       `}
     >
-
-      <span
-        className="absolute left-0 top-0 h-full w-1"
-        style={{
-          background: accent,
-        }}
-      />
+      {color && (
+        <span
+          className="absolute left-0 top-0 h-full w-1"
+          style={{
+            backgroundColor: color,
+          }}
+        />
+      )}
 
       <WidgetHeader
         title={title}
         subtitle={subtitle}
-        accent={accent}
+        color={color}
       />
 
       <WidgetBody>
-
         {children}
-
       </WidgetBody>
-
-      <WidgetIcon color="#18753C">
-
-      <CalendarDays/>
-
-      </WidgetIcon>
-
     </section>
   );
 }

@@ -25,19 +25,9 @@ export default function Hero() {
 
         <div>
 
-          <p className="text-lg font-semibold text-[#6A40FF]">
-            Bonjour Anthony 👋
+          <p className="mt-4 text-6xl font-black tracking-tight text-[#000091]">
+            Bonjour Anthony,
           </p>
-
-          <h1 className="mt-4 text-7xl font-black tracking-tight text-[#000091]">
-            NOMAD
-          </h1>
-
-          <h2 className="mt-4 text-3xl font-semibold text-slate-800">
-            Navigateur des Outils
-            <br />
-            Métiers Administratifs
-          </h2>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-500">
             Centralisez tous vos outils métiers sur une plateforme unique,

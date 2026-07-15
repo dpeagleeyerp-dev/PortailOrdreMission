@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import Hub from "@/components/hub";
 
-export default function HomePage() {
-  redirect("/hub");
+export default function HubPage() {
+  return <Hub />;
 }

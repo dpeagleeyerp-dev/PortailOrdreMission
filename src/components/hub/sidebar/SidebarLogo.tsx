@@ -19,7 +19,7 @@ py-8
 
 <Image
 
-src="/logo-nomad2.svg"
+src="/logo-nomad3.svg"
 
 alt="Nomad"
 

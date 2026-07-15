@@ -30,7 +30,7 @@ export default function FavoritesWidget() {
     <Widget
       title="Favoris"
       subtitle="Vos raccourcis"
-      accent="#7A4DD8"
+      color="#7A4DD8"
     >
 
       <div className="space-y-3">

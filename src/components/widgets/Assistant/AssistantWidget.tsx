@@ -22,7 +22,7 @@ title="J.A.R.V.I.S."
 
 subtitle="Votre assistant IA"
 
-accent="#6A40FF"
+color="#6A40FF"
 
 >
 

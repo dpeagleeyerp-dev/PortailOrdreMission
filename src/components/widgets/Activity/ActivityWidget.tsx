@@ -40,7 +40,7 @@ export default function ActivityWidget() {
     <Widget
       title="Activité récente"
       subtitle="Dernières opérations"
-      accent={colors.primary}
+      color={colors.primary}
     >
       <div className="space-y-5">
 

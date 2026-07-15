@@ -1,4 +1,4 @@
-import Hub from "@/components/archivesV1/Hub";
+import Hub from "@/components/hub";
 
 export default function HubPage() {
   return <Hub />;

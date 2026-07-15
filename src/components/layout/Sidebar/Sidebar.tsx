@@ -1,104 +1,50 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-
-import {
-    CircleHelp,
-    FileText,
-    Car,
-    Wallet,
-    Boxes,
-    Monitor,
-    Home,
-    Settings,
-} from "lucide-react";
+import { useState } from "react";
 
 import SidebarLogo from "./SidebarLogo";
-import SidebarItem from "./SidebarItem";
-import SidebarProfile from "./SidebarProfile";
+import SidebarNavigation from "./SidebarNavigation";
+import SidebarFooter from "./SidebarFooter";
 
 export default function Sidebar() {
 
-    const pathname = usePathname();
+  const [expanded, setExpanded] = useState(false);
 
-    return (
+  return (
 
-        <aside
-            className="fixed left-0 top-0 flex h-screen w-[250px] flex-col px-5 py-8"
-            style={{
-                background: "linear-gradient(180deg,#041E61,#00164D)",
-            }}
-        >
+    <aside
 
-            <SidebarLogo />
+      onMouseEnter={() => setExpanded(true)}
+      onMouseLeave={() => setExpanded(false)}
 
-            <div className="space-y-2">
+      className={`
+        sticky
+        top-0
+        h-screen
+        shrink-0
+        border-r
+        border-slate-200
+        bg-gradient-to-b
+        from-[#041E61]
+        to-[#00164D]
+        transition-all
+        duration-300
+        ${expanded ? "w-72" : "w-20"}
+      `}
+    >
 
-                <SidebarItem
-                    label="Hub"
-                    href="/hub"
-                    icon={Home}
-                    active={pathname === "/hub"}
-                />
+      <div className="flex h-full flex-col">
 
-                <SidebarItem
-                    label="P.O.M."
-                    href="/modules/pom"
-                    icon={FileText}
-                />
+        <SidebarLogo expanded={expanded} />
 
-                <SidebarItem
-                    label="V.E.S."
-                    href="/modules/ves"
-                    icon={Car}
-                />
+        <SidebarNavigation expanded={expanded} />
 
-                <SidebarItem
-                    label="F.D.M."
-                    href="/modules/fdm"
-                    icon={Wallet}
-                />
+        <SidebarFooter expanded={expanded} />
 
-                <SidebarItem
-                    label="G.S."
-                    href="/modules/gs"
-                    icon={Boxes}
-                />
+      </div>
 
-                <SidebarItem
-                    label="S.I.T."
-                    href="/modules/sit"
-                    icon={Monitor}
-                />
+    </aside>
 
-            </div>
-
-            <div className="my-10 h-px bg-white/10" />
-
-            <div className="space-y-2">
-
-                <SidebarItem
-                    label="Aide"
-                    href="/help"
-                    icon={CircleHelp}
-                />
-
-                <SidebarItem
-                    label="Paramètres"
-                    href="/settings"
-                    icon={Settings}
-                />
-
-            </div>
-
-            <div className="mt-auto">
-
-                <SidebarProfile />
-
-            </div>
-
-        </aside>
-
-    );
+  );
 
 }

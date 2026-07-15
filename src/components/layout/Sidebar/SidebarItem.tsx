@@ -1,35 +1,69 @@
 "use client";
 
 import Link from "next/link";
-import { LucideIcon } from "lucide-react";
 
 type Props = {
-    label: string;
-    href: string;
-    icon: LucideIcon;
-    active?: boolean;
+  icon: React.ElementType;
+  label: string;
+  href: string;
+  expanded: boolean;
+  active?: boolean;
 };
 
 export default function SidebarItem({
-    label,
-    href,
-    icon: Icon,
-    active = false,
+  icon: Icon,
+  label,
+  href,
+  expanded,
+  active = false,
 }: Props) {
-    return (
-        <Link
-            href={href}
-            className={`group flex items-center gap-4 rounded-2xl px-5 py-4 transition-all duration-300 ${
-                active
-                    ? "bg-[#2E63F6] text-white shadow-lg"
-                    : "text-white/85 hover:bg-white/10 hover:text-white"
-            }`}
-        >
-            <Icon size={22} />
+  return (
+    <Link
+      href={href}
+      className={`
+        mx-3
+        mb-2
+        flex
+        items-center
+        rounded-2xl
+        transition-all
+        duration-200
 
-            <span className="font-medium">
-                {label}
-            </span>
-        </Link>
-    );
+        ${
+          active
+            ? "bg-[#3B5BFF] text-white shadow-lg"
+            : "text-slate-200 hover:bg-white/10 hover:text-white"
+        }
+      `}
+    >
+      <div
+        className="
+          flex
+          h-14
+          w-14
+          items-center
+          justify-center
+          shrink-0
+        "
+      >
+        <Icon size={22} />
+      </div>
+
+      <div
+        className={`
+          overflow-hidden
+          whitespace-nowrap
+          transition-all
+          duration-300
+          ${expanded ? "w-40 opacity-100" : "w-0 opacity-0"}
+        `}
+      >
+        <span className="font-medium">
+
+          {label}
+
+        </span>
+      </div>
+    </Link>
+  );
 }

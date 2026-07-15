@@ -48,9 +48,9 @@ export default function HeroLogo() {
             >
 
                 <Image
-                    src="/logo-nomad2.svg"
+                    src="/logo-nomad3.svg"
                     alt="NOMAD"
-                    width={180}
+                    width={320}
                     height={180}
                     priority
                 />
