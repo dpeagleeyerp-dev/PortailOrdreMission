@@ -1,11 +1,20 @@
 "use client";
 
+import { useState } from "react";
+
 import { Plus } from "lucide-react";
 
+import ShortcutDialog from "./ShortcutDialog";
+
 export default function ShortcutAddButton() {
+
+  const [open, setOpen] = useState(false);
+
   return (
-    <button
-      className="
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        className="
         flex
         w-20
         shrink-0
@@ -20,10 +29,10 @@ export default function ShortcutAddButton() {
         transition
         hover:border-[#000091]
         hover:bg-slate-50
-      "
-    >
-      <div
-        className="
+        "
+      >
+        <div
+          className="
           flex
           h-9
           w-9
@@ -32,14 +41,28 @@ export default function ShortcutAddButton() {
           rounded-full
           bg-[#000091]
           text-white
-        "
-      >
-        <Plus size={18} />
-      </div>
+          "
+        >
+          <Plus size={18}/>
+        </div>
 
-      <span className="text-xs font-medium">
-        Ajouter
-      </span>
-    </button>
+        <span className="text-xs font-medium">
+
+          Ajouter
+
+        </span>
+
+      </button>
+
+      <ShortcutDialog
+
+        open={open}
+
+        onOpenChange={setOpen}
+
+      />
+
+    </>
   );
+
 }

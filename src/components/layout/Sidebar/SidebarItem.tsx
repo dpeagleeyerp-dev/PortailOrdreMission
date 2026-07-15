@@ -4,7 +4,7 @@ import Link from "next/link";
 
 type Props = {
   icon: React.ElementType;
-  label: string;
+  title: string;
   href: string;
   expanded: boolean;
   active?: boolean;
@@ -12,7 +12,7 @@ type Props = {
 
 export default function SidebarItem({
   icon: Icon,
-  label,
+  title,
   href,
   expanded,
   active = false,
@@ -21,13 +21,16 @@ export default function SidebarItem({
     <Link
       href={href}
       className={`
+        group
+        relative
         mx-3
         mb-2
         flex
         items-center
+        overflow-hidden
         rounded-2xl
         transition-all
-        duration-200
+        duration-300
 
         ${
           active
@@ -36,32 +39,60 @@ export default function SidebarItem({
         }
       `}
     >
+      {/* Barre active */}
+      <span
+        className={`
+          absolute
+          left-0
+          top-2
+          bottom-2
+          w-1
+          rounded-r-full
+          bg-white
+          transition-all
+          duration-300
+          ${active ? "opacity-100" : "opacity-0"}
+        `}
+      />
+
+      {/* Icône */}
       <div
         className="
           flex
           h-14
           w-14
+          shrink-0
           items-center
           justify-center
-          shrink-0
         "
       >
-        <Icon size={22} />
+        <Icon
+          size={22}
+          className="
+            transition-transform
+            duration-300
+            group-hover:scale-110
+          "
+        />
       </div>
 
+      {/* Libellé */}
       <div
         className={`
           overflow-hidden
           whitespace-nowrap
           transition-all
           duration-300
-          ${expanded ? "w-40 opacity-100" : "w-0 opacity-0"}
+          ${
+            expanded
+              ? "w-44 opacity-100"
+              : "w-0 opacity-0"
+          }
         `}
       >
         <span className="font-medium">
-
-          {label}
-
+          {title}
+          
         </span>
       </div>
     </Link>

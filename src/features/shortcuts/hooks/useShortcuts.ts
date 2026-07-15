@@ -1,67 +1,46 @@
 "use client";
 
-import {
+import { useCallback, useEffect, useState } from "react";
 
-useEffect,
-
-useState,
-
-} from "react";
+import type { Shortcut } from "../types";
 
 import {
-
-Shortcut,
-
-} from "../types";
-
-import {
-
-getShortcuts,
-
+  getShortcuts,
 } from "../services/shortcut.service";
 
-export default function useShortcuts(){
+export default function useShortcuts() {
+  const [shortcuts, setShortcuts] = useState<Shortcut[]>([]);
+  const [loading, setLoading] = useState(true);
 
-const[
+  const loadShortcuts = useCallback(async () => {
+    try {
+      setLoading(true);
 
-shortcuts,
+      const data = await getShortcuts();
 
-setShortcuts,
+      setShortcuts(
+        [...data].sort(
+          (a, b) => a.order - b.order
+        )
+      );
+    } catch (error) {
+      console.error(
+        "Erreur lors du chargement des shortcuts :",
+        error
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-]=useState<Shortcut[]>([]);
+  useEffect(() => {
+    loadShortcuts();
+  }, [loadShortcuts]);
 
-const[
-
-loading,
-
-setLoading,
-
-]=useState(true);
-
-useEffect(()=>{
-
-async function load(){
-
-const data=await getShortcuts();
-
-setShortcuts(data);
-
-setLoading(false);
-
-}
-
-load();
-
-},[]);
-
-return{
-
-shortcuts,
-
-loading,
-
-setShortcuts,
-
-};
-
+  return {
+    shortcuts,
+    loading,
+    setShortcuts,
+    reload: loadShortcuts,
+  };
 }

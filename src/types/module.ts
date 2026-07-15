@@ -1,27 +1,23 @@
-import { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-export interface NomadModule {
+export interface ModuleDefinition {
 
   id: string;
-
-  code: string;
 
   name: string;
 
   description: string;
 
-  icon: LucideIcon;
-
-  route: string;
-
-  enabled: boolean;
-
-  comingSoon: boolean;
+  href: string;
 
   color: string;
 
-  category:
-    | "Métier"
-    | "Support"
-    | "Administration";
+  icon: LucideIcon;
+
+  category: string;
+
+  shortcut: boolean;
+
+  enabled: boolean;
+
 }

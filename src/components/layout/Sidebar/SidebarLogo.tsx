@@ -19,48 +19,34 @@ export default function SidebarLogo({
     <div className="flex justify-center py-8">
 
       <div
-        className={`
-          flex
-          items-center
-          gap-4
-          overflow-hidden
-          transition-all
-        `}
-      >
+  className="
+    flex
+    flex-col
+    items-center
+    justify-center
+    gap-3
+  "
+>
+  <Image
+    src="/logo-nomad5.svg"
+    alt="NOMAD"
+    width={108}
+    height={108}
+    priority
+  />
 
-        <Image
-          src="/logo-nomad2.svg"
-          alt="NOMAD"
-          width={108}
-          height={48}
-        />
+  {expanded && (
+    <div className="text-center">
+      <h1 className="text-2xl font-black tracking-wider text-white">
+        N.O.M.A.D
+      </h1>
 
-        {
-
-          expanded && (
-
-            <div>
-
-              <h1 className="font-black text-white">
-
-                
-
-              </h1>
-
-              <p className="text-xs text-slate-300">
-
-                Navigateur des Outils
-                Métiers Administratifs
-
-              </p>
-
-            </div>
-
-          )
-
-        }
-
-      </div>
+      <p className="mt-1 text-xs uppercase tracking-[0.25em] text-slate-300">
+        GIP FORMAVIE
+      </p>
+    </div>
+  )}
+</div>
 
     </div>
 

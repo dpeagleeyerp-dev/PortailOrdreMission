@@ -1,7 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import SidebarItem from "./SidebarItem";
-import { navigation } from "./sidebar.data";
+
+import { useModules } from "@/features/modules";
 
 type Props = {
   expanded: boolean;
@@ -10,20 +13,24 @@ type Props = {
 export default function SidebarNavigation({
   expanded,
 }: Props) {
+  const pathname = usePathname();
+
+  const {
+    enabledModules,
+  } = useModules();
+
   return (
     <nav className="mt-6 flex-1">
-
-      {navigation.map((item) => (
-
+      {enabledModules.map((module) => (
         <SidebarItem
-          key={item.href}
-          {...item}
+          key={module.id}
+          title={module.name}
+          href={module.href}
+          icon={module.icon}
           expanded={expanded}
-          active={item.href === "/hub"}
+          active={pathname === module.href}
         />
-
       ))}
-
     </nav>
   );
 }

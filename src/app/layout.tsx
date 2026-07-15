@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+
 import "./globals.css";
 
+import ModuleProvider from "@/registry/ModuleProvider";
+
+const inter = Inter({
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "N.O.M.A.D.",
-  description: "Navigateur des Outils Métiers Administratifs Dématérialisés",
+  title: "NOMAD",
+  description: "Navigateur des Outils Métiers Administratifs",
+};
+
+type Props = {
+  children: React.ReactNode;
 };
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<Props>) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body className={inter.className}>
+        <ModuleProvider>
+          {children}
+        </ModuleProvider>
+      </body>
     </html>
   );
 }

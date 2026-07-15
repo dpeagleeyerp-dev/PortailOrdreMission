@@ -7,7 +7,13 @@ import {
     Wallet,
     Car,
     Bot,
+    Globe,
+    Apple,
 } from "lucide-react";
+import { GiPineapple } from "react-icons/gi";
+import { GiStrawberry } from "react-icons/gi";
+
+
 
 export default function HeroLogo() {
 
@@ -34,8 +40,8 @@ export default function HeroLogo() {
                 className="
                 relative
                 flex
-                h-[320px]
-                w-[320px]
+                h-[300px]
+                w-[300px]
                 items-center
                 justify-center
                 rounded-full
@@ -48,10 +54,10 @@ export default function HeroLogo() {
             >
 
                 <Image
-                    src="/logo-nomad3.svg"
+                    src="/logo-nomad5.svg"
                     alt="NOMAD"
-                    width={320}
-                    height={180}
+                    width={280}
+                    height={80}
                     priority
                 />
 
@@ -60,37 +66,46 @@ export default function HeroLogo() {
             {/* Carte POM */}
 
             <FloatingCard
-                icon={<FileText size={26}/>}
+                icon={<Apple size={26}/>}
                 title="P.O.M."
-                color="#000091"
-                className="-left-6 top-10"
+                color="#18753C"
+                className="-left-0 top-10"
             />
 
             {/* Carte Fraise */}
 
             <FloatingCard
-                icon={<Wallet size={26}/>}
+                icon={<GiStrawberry size={26}/>}
                 title="F.R.A.I.S.E."
                 color="#E1000F"
-                className="-right-10 top-16"
+                className="-right-1 top-16"
             />
 
             {/* Carte VES */}
 
             <FloatingCard
-                icon={<Car size={26}/>}
-                title="V.E.S."
-                color="#18753C"
-                className="-left-1 bottom-10"
+                icon={<Globe size={26}/>}
+                title="Réseaux Sociaux"
+                color="#000091"
+                className="-right-1 bottom-9"
             />
 
-            {/* Carte JARVIS */}
+            {/* Carte G.S. */}
+
+            <FloatingCard
+                icon={<GiPineapple size={26}/>}
+                title="A.N.A.N.A.S."
+                color="#ff9100"
+                className="-left- bottom-110"
+            />
+            
+            {/* Carte JACQUE */}
 
             <FloatingCard
                 icon={<Bot size={26}/>}
-                title="J.A.R.V.I.S."
-                color="#6A40FF"
-                className="-right-6 bottom-0"
+                title="J.A.C.Q.U.E"
+                color="#323ff6"
+                className="-left-1 bottom-10"
             />
 
         </div>

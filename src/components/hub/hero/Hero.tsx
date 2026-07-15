@@ -30,6 +30,10 @@ export default function Hero() {
           </p>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-500">
+            Prêt à commencer votre journée ?
+          </p>
+
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-500">
             Centralisez tous vos outils métiers sur une plateforme unique,
             moderne et sécurisée.
           </p>

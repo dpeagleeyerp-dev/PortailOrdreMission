@@ -1,71 +1,63 @@
-import {
+import type { Shortcut } from "../types";
 
-Shortcut,
+export async function getShortcuts(): Promise<Shortcut[]> {
+  const response = await fetch("/api/shortcuts", {
+    method: "GET",
+    cache: "no-store",
+  });
 
-ShortcutType,
+  if (!response.ok) {
+    throw new Error("Impossible de récupérer les shortcuts.");
+  }
 
-} from "../types";
+  return (await response.json()) as Shortcut[];
+}
 
-export async function getShortcuts()
+export async function createShortcut(
+  shortcut: Omit<Shortcut, "id">
+): Promise<Shortcut> {
+  const response = await fetch("/api/shortcuts", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(shortcut),
+  });
 
-:Promise<Shortcut[]>{
+  if (!response.ok) {
+    throw new Error("Impossible de créer le shortcut.");
+  }
 
-return[
+  return (await response.json()) as Shortcut;
+}
 
-{
+export async function updateShortcut(
+  id: string,
+  values: Partial<Shortcut>
+): Promise<Shortcut> {
+  const response = await fetch(`/api/shortcuts/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(values),
+  });
 
-id:"1",
+  if (!response.ok) {
+    throw new Error("Impossible de modifier le shortcut.");
+  }
 
-title:"Wikipedia",
+  return (await response.json()) as Shortcut;
+}
 
-url:"https://fr.wikipedia.org",
+export async function deleteShortcut(
+  id: string
+): Promise<void> {
+  const response = await fetch(`/api/shortcuts/${id}`, {
+    method: "DELETE",
+  });
 
-icon:"https://fr.wikipedia.org/favicon.ico",
-
-order:1,
-
-type:ShortcutType.EXTERNAL,
-
-isPinned:true,
-
-},
-
-{
-
-id:"2",
-
-title:"OpenAI",
-
-url:"https://chat.openai.com",
-
-icon:"https://chat.openai.com/favicon.ico",
-
-order:2,
-
-type:ShortcutType.EXTERNAL,
-
-isPinned:true,
-
-},
-
-{
-
-id:"3",
-
-title:"GitHub",
-
-url:"https://github.com",
-
-icon:"https://github.com/favicon.ico",
-
-order:3,
-
-type:ShortcutType.EXTERNAL,
-
-isPinned:true,
-
-},
-
-];
-
+  if (!response.ok) {
+    throw new Error("Impossible de supprimer le shortcut.");
+  }
 }

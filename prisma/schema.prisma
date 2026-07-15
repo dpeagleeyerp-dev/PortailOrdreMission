@@ -29,6 +29,7 @@ model User {
   missions                Mission[]
   history                 MissionHistory[]
   sessions                Session[]
+  shortcuts               Shortcut[]
 }
 
 model Account {
@@ -151,6 +152,10 @@ model Shortcut {
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
 
   @@index([userId])
+  
+  @@unique([userId, moduleId])
+
+  @@unique([userId, url])
 
 }
 
