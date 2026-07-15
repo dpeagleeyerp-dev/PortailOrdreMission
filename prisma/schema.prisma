@@ -4,6 +4,122 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                      String           @id @default(cuid())
+  firstname               String
+  lastname                String
+  email                   String           @unique
+  password                String
+  role                    Role             @default(AGENT)
+  createdAt               DateTime         @default(now())
+  updatedAt               DateTime         @updatedAt
+  fonction                String?
+  grade                   String?
+  residenceAdministrative String?
+  residenceFamiliale      String?
+  service                 String?
+  signaturePath           String?
+  telephone               String?
+  immatriculation         String?
+  puissanceFiscale        String?
+  accounts                Account[]
+  missions                Mission[]
+  history                 MissionHistory[]
+  sessions                Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Mission {
+  id                     String        @id @default(cuid())
+  numero                 String?       @unique
+  statut                 MissionStatus @default(BROUILLON)
+  objet                  String
+  destination            String
+  convocationDateDepart  DateTime?
+  convocationHeureDepart String?
+  convocationDateRetour  DateTime?
+  convocationHeureRetour String?
+  dateDepart             DateTime
+  dateRetour             DateTime
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  userId                 String
+  autre                  Boolean       @default(false)
+  avion                  Boolean       @default(false)
+  bus                    Boolean       @default(false)
+  commentaireTransport   String?
+  communeArrivee         String?
+  communeDepart          String?
+  covoiturage            Boolean       @default(false)
+  hebergement            Boolean       @default(false)
+  heureDepart            String?
+  heureRetour            String?
+  immatriculation        String?
+  observations           String?
+  parking                Boolean       @default(false)
+  peage                  Boolean       @default(false)
+  puissanceFiscale       String?
+  repas                  Boolean       @default(false)
+  taxi                   Boolean       @default(false)
+  train                  Boolean       @default(false)
+  vehiculePersonnel      Boolean       @default(false)
+  vehiculeService        Boolean       @default(false)
+  autresFrais            Boolean       @default(false)
+
+  commentaireFrais    String?
+  aucunFrais          Boolean          @default(false)
+  priseEnChargeTotale Boolean          @default(false)
+  history             MissionHistory[] @relation("MissionHistoryRelation")
+  user                User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model MissionHistory {
+  id String @id @default(cuid())
+
+  missionId String
+  userId    String?
+
+  fromStatus MissionStatus?
+  toStatus   MissionStatus
+
+  action      MissionAction
+  commentaire String?
+
+  createdAt DateTime @default(now())
+
+  mission Mission @relation("MissionHistoryRelation", fields: [missionId], references: [id], onDelete: Cascade)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([missionId])
+  @@index([userId])
 }
 
 enum Role {
@@ -13,17 +129,25 @@ enum Role {
   AGENT
 }
 
-model User {
-  id         String   @id @default(cuid())
+enum MissionStatus {
+  BROUILLON
+  VALIDATION_ASSISTANTE
+  REFUSEE_ASSISTANTE
+  VALIDEE_ASSISTANTE
+  SIGNATURE_DIRECTEUR
+  REFUSEE_DIRECTEUR
+  SIGNEE
+  ARCHIVEE
+}
 
-  firstname  String
-  lastname   String
-
-  email      String   @unique
-  password   String
-
-  role       Role @default(AGENT)
-
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+enum MissionAction {
+  CREATION
+  MODIFICATION
+  ENVOI
+  VALIDATION_ASSISTANTE
+  REFUS_ASSISTANTE
+  VALIDATION_DIRECTEUR
+  REFUS_DIRECTEUR
+  SIGNATURE
+  ARCHIVAGE
 }
