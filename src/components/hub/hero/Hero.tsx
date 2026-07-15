@@ -1,19 +1,13 @@
 "use client";
 
-import { useSession } from "next-auth/react";
+import useCurrentUser from "@/hooks/useCurrentUser";
 
 import HeroLogo from "./HeroLogo";
 import HeroInfos from "./HeroInfos";
 import HeroActions from "./HeroActions";
+import {  UserGreeting,} from "@/core/user";
 
 export default function Hero() {
-
-  const { data: session } = useSession();
-
-  const firstname =
-    session?.user?.firstname ??
-    session?.user?.name?.split(" ")[0] ??
-    "Utilisateur";
 
   return (
     <section
@@ -34,29 +28,7 @@ export default function Hero() {
 
         <div>
 
-          <p
-            className="
-            mt-4
-            text-6xl
-            font-black
-            tracking-tight
-            text-[#000091]
-            "
-          >
-            Bonjour {firstname},
-          </p>
-
-          <p
-            className="
-            mt-6
-            max-w-2xl
-            text-lg
-            leading-8
-            text-slate-500
-            "
-          >
-            Prêt à commencer votre journée ?
-          </p>
+          <UserGreeting />
 
           <p
             className="

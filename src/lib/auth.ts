@@ -1,8 +1,8 @@
 import type { NextAuthOptions } from "next-auth";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import bcrypt from "bcrypt";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
+import bcrypt from "bcrypt";
 
 import { prisma } from "@/lib/prisma";
 
@@ -22,7 +22,6 @@ export const authOptions: NextAuthOptions = {
           label: "Email",
           type: "email",
         },
-
         password: {
           label: "Mot de passe",
           type: "password",
@@ -55,11 +54,27 @@ export const authOptions: NextAuthOptions = {
 
         return {
           id: user.id,
+
           firstname: user.firstname,
           lastname: user.lastname,
+
           email: user.email,
+
           role: user.role,
+
           fonction: user.fonction,
+          grade: user.grade,
+          service: user.service,
+
+          telephone: user.telephone,
+
+          residenceAdministrative: user.residenceAdministrative,
+          residenceFamiliale: user.residenceFamiliale,
+
+          immatriculation: user.immatriculation,
+          puissanceFiscale: user.puissanceFiscale,
+
+          signaturePath: user.signaturePath,
         };
       },
     }),
@@ -69,10 +84,34 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
+
         token.firstname = user.firstname;
         token.lastname = user.lastname;
+
+        token.email = user.email;
+
         token.role = user.role;
+
         token.fonction = user.fonction;
+        token.grade = user.grade;
+        token.service = user.service;
+
+        token.telephone = user.telephone;
+
+        token.residenceAdministrative =
+          user.residenceAdministrative;
+
+        token.residenceFamiliale =
+          user.residenceFamiliale;
+
+        token.immatriculation =
+          user.immatriculation;
+
+        token.puissanceFiscale =
+          user.puissanceFiscale;
+
+        token.signaturePath =
+          user.signaturePath;
       }
 
       return token;
@@ -81,11 +120,45 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        session.user.firstname = token.firstname as string;
-        session.user.lastname = token.lastname as string;
-        session.user.role = token.role as string;
+
+        session.user.firstname =
+          token.firstname as string;
+
+        session.user.lastname =
+          token.lastname as string;
+
+        session.user.email =
+          token.email as string;
+
+        session.user.role =
+          token.role as string;
+
         session.user.fonction =
-          (token.fonction as string | null | undefined) ?? null;
+          (token.fonction as string | null) ?? null;
+
+        session.user.grade =
+          (token.grade as string | null) ?? null;
+
+        session.user.service =
+          (token.service as string | null) ?? null;
+
+        session.user.telephone =
+          (token.telephone as string | null) ?? null;
+
+        session.user.residenceAdministrative =
+          (token.residenceAdministrative as string | null) ?? null;
+
+        session.user.residenceFamiliale =
+          (token.residenceFamiliale as string | null) ?? null;
+
+        session.user.immatriculation =
+          (token.immatriculation as string | null) ?? null;
+
+        session.user.puissanceFiscale =
+          (token.puissanceFiscale as string | null) ?? null;
+
+        session.user.signaturePath =
+          (token.signaturePath as string | null) ?? null;
       }
 
       return session;

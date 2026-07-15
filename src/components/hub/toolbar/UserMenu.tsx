@@ -1,25 +1,15 @@
 "use client";
 
 import { UserCircle2 } from "lucide-react";
-import { useSession } from "next-auth/react";
+import useCurrentUser from "@/hooks/useCurrentUser";
 
 export default function UserMenu() {
 
-  const { data: session } = useSession();
+  const { user } = useCurrentUser();
 
-  const firstname =
-    session?.user?.firstname ??
-    session?.user?.name?.split(" ")[0] ??
-    "";
-
-  const lastname =
-    session?.user?.lastname ??
-    session?.user?.name?.split(" ").slice(1).join(" ") ??
-    "";
-
-  const role =
-    session?.user?.role ??
-    "Utilisateur";
+  const firstname = user?.firstname ?? "";
+  const lastname = user?.lastname ?? "";
+  const role = user?.role ?? "Utilisateur";
 
   return (
 
