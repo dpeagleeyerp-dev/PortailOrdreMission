@@ -43,12 +43,12 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
-        const passwordMatch = await bcrypt.compare(
+        const valid = await bcrypt.compare(
           credentials.password,
           user.password
         );
 
-        if (!passwordMatch) {
+        if (!valid) {
           return null;
         }
 
@@ -68,20 +68,28 @@ export const authOptions: NextAuthOptions = {
 
           telephone: user.telephone,
 
-          residenceAdministrative: user.residenceAdministrative,
-          residenceFamiliale: user.residenceFamiliale,
+          residenceAdministrative:
+            user.residenceAdministrative,
 
-          immatriculation: user.immatriculation,
-          puissanceFiscale: user.puissanceFiscale,
+          residenceFamiliale:
+            user.residenceFamiliale,
 
-          signaturePath: user.signaturePath,
+          immatriculation:
+            user.immatriculation,
+
+          puissanceFiscale:
+            user.puissanceFiscale,
+
+          signaturePath:
+            user.signaturePath,
         };
       },
     }),
   ],
 
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
+      // Première connexion
       if (user) {
         token.id = user.id;
 
@@ -112,6 +120,45 @@ export const authOptions: NextAuthOptions = {
 
         token.signaturePath =
           user.signaturePath;
+      }
+
+      // Rafraîchissement via update()
+      if (trigger === "update" && token.id) {
+        const dbUser = await prisma.user.findUnique({
+          where: {
+            id: token.id as string,
+          },
+        });
+
+        if (dbUser) {
+          token.firstname = dbUser.firstname;
+          token.lastname = dbUser.lastname;
+
+          token.email = dbUser.email;
+
+          token.role = dbUser.role;
+
+          token.fonction = dbUser.fonction;
+          token.grade = dbUser.grade;
+          token.service = dbUser.service;
+
+          token.telephone = dbUser.telephone;
+
+          token.residenceAdministrative =
+            dbUser.residenceAdministrative;
+
+          token.residenceFamiliale =
+            dbUser.residenceFamiliale;
+
+          token.immatriculation =
+            dbUser.immatriculation;
+
+          token.puissanceFiscale =
+            dbUser.puissanceFiscale;
+
+          token.signaturePath =
+            dbUser.signaturePath;
+        }
       }
 
       return token;
